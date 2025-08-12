@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industrial Solutions - Ingersoll Rand</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="logo">
+                    <h2>Ingersoll Rand</h2>
+                </div>
+                <div class="header__tools">
+                    <div class="location-currency">
+                        <span id="location">🌍 Auto-detecting...</span>
+                        <span id="currency">USD</span>
+                    </div>
+                    <div class="search-container">
+                        <input type="text" class="search-input" placeholder="Search products, parts, or documentation...">
+                        <button class="search-btn">🔍</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Persona Selector -->
+    <div class="persona-selector">
+        <div class="container">
+            <div class="persona-tabs">
+                <button class="persona-tab active" data-persona="procurement">Procurement Manager</button>
+                <button class="persona-tab" data-persona="project">Project Engineer</button>
+                <button class="persona-tab" data-persona="maintenance">Maintenance Engineer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Breadcrumb Navigation -->
+    <nav class="breadcrumb">
+        <div class="container">
+            <span id="breadcrumb-path">Home</span>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Hero Section -->
+            <section id="hero" class="section section--hero">
+                <div class="hero__content">
+                    <h1>Industrial Equipment Solutions</h1>
+                    <p class="hero__subtitle">Comprehensive tools for equipment discovery, evaluation, and management</p>
+                    <div class="hero__features">
+                        <div class="feature-grid">
+                            <div class="feature-card" data-section="configurator">
+                                <h3>Product Configurator</h3>
+                                <p>Build your ideal equipment solution</p>
+                            </div>
+                            <div class="feature-card" data-section="comparison">
+                                <h3>Product Comparison</h3>
+                                <p>Compare up to 3 products side-by-side</p>
+                            </div>
+                            <div class="feature-card" data-section="calculator">
+                                <h3>Energy Calculator</h3>
+                                <p>Calculate potential energy savings</p>
+                            </div>
+                            <div class="feature-card" data-section="dashboard">
+                                <h3>IoT Dashboard</h3>
+                                <p>Monitor your equipment performance</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Product Configurator Section -->
+            <section id="configurator" class="section hidden">
+                <h2>Product Configurator</h2>
+                <div class="configurator">
+                    <form class="configurator__form">
+                        <div class="form-group">
+                            <label class="form-label">Equipment Type</label>
+                            <select id="equipment-type" class="form-control">
+                                <option value="">Select equipment type</option>
+                                <option value="Air Compressors">Air Compressors</option>
+                                <option value="Industrial Pumps">Industrial Pumps</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Capacity Range (m³/min)</label>
+                            <select id="capacity-range" class="form-control">
+                                <option value="">Select capacity</option>
+                                <option value="0-10">0-10 m³/min</option>
+                                <option value="10-20">10-20 m³/min</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Power Requirements</label>
+                            <select id="power-requirements" class="form-control">
+                                <option value="">Select power range</option>
+                                <option value="30-50">30-50 kW</option>
+                                <option value="50-80">50-80 kW</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Accessories</label>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" value="vsd"> Variable Speed Drive</label>
+                                <label><input type="checkbox" value="monitoring"> Remote Monitoring</label>
+                                <label><input type="checkbox" value="maintenance"> Predictive Maintenance</label>
+                            </div>
+                        </div>
+                    </form>
+                    <div class="configurator__results">
+                        <h3>Recommended Products</h3>
+                        <div id="configurator-products" class="product-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Product Comparison Section -->
+            <section id="comparison" class="section hidden">
+                <h2>Product Comparison</h2>
+                <div class="comparison-tools">
+                    <div class="product-selector">
+                        <h3>Select Products to Compare</h3>
+                        <div id="product-selection" class="product-selection"></div>
+                    </div>
+                    <div class="comparison-table-container">
+                        <table id="comparison-table" class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Specification</th>
+                                    <th id="product-1-header">Product 1</th>
+                                    <th id="product-2-header">Product 2</th>
+                                    <th id="product-3-header">Product 3</th>
+                                </tr>
+                            </thead>
+                            <tbody id="comparison-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Spare Parts Catalog Section -->
+            <section id="parts" class="section hidden">
+                <h2>Spare Parts Catalog</h2>
+                <div class="parts-catalog">
+                    <div class="parts-search">
+                        <input type="text" id="parts-search-input" class="form-control" placeholder="Search by part number or description...">
+                        <select id="compatibility-filter" class="form-control">
+                            <option value="">All Equipment</option>
+                            <option value="IR-500">IR-500</option>
+                            <option value="IR-750">IR-750</option>
+                            <option value="IR-1000">IR-1000</option>
+                        </select>
+                    </div>
+                    <div id="parts-list" class="parts-grid"></div>
+                </div>
+            </section>
+
+            <!-- Energy Calculator Section -->
+            <section id="calculator" class="section hidden">
+                <h2>Energy Calculator</h2>
+                <div class="calculator">
+                    <form class="calculator__form">
+                        <div class="form-group">
+                            <label class="form-label">Current Equipment Power (kW)</label>
+                            <input type="number" id="current-power" class="form-control" placeholder="Enter power in kW">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Operating Hours per Day</label>
+                            <input type="number" id="operating-hours" class="form-control" placeholder="Enter hours per day">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Energy Cost (per kWh)</label>
+                            <input type="number" step="0.01" id="energy-cost" class="form-control" placeholder="Enter cost per kWh">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Efficiency Improvement (%)</label>
+                            <input type="number" id="efficiency-improvement" class="form-control" placeholder="Expected efficiency gain">
+                        </div>
+                        <button type="button" id="calculate-savings" class="btn btn--primary">Calculate Savings</button>
+                    </form>
+                    <div class="calculator__results hidden" id="calculator-results">
+                        <h3>Potential Savings</h3>
+                        <div class="savings-display">
+                            <div class="savings-item">
+                                <span class="label">Annual Energy Savings:</span>
+                                <span id="annual-energy-savings" class="value">-</span>
+                            </div>
+                            <div class="savings-item">
+                                <span class="label">Annual Cost Savings:</span>
+                                <span id="annual-cost-savings" class="value">-</span>
+                            </div>
+                            <div class="savings-item">
+                                <span class="label">ROI Period:</span>
+                                <span id="roi-period" class="value">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Service Booking Section -->
+            <section id="booking" class="section hidden">
+                <h2>Service Booking</h2>
+                <div class="booking">
+                    <form class="booking__form">
+                        <div class="form-group">
+                            <label class="form-label">Service Type</label>
+                            <select id="service-type" class="form-control">
+                                <option value="">Select service type</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Equipment</label>
+                            <input type="text" id="equipment-info" class="form-control" placeholder="Enter equipment model/serial">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Preferred Date</label>
+                            <input type="date" id="service-date" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Time Slot</label>
+                            <select id="time-slot" class="form-control">
+                                <option value="">Select time slot</option>
+                                <option value="08:00-10:00">08:00 - 10:00</option>
+                                <option value="10:00-12:00">10:00 - 12:00</option>
+                                <option value="14:00-16:00">14:00 - 16:00</option>
+                                <option value="16:00-18:00">16:00 - 18:00</option>
+                            </select>
+                        </div>
+                        <button type="button" id="book-service" class="btn btn--primary">Book Service</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Documentation Section -->
+            <section id="documentation" class="section hidden">
+                <h2>Documentation Hub</h2>
+                <div class="documentation">
+                    <div class="doc-filters">
+                        <select id="doc-category" class="form-control">
+                            <option value="">All Categories</option>
+                            <option value="Installation">Installation</option>
+                            <option value="Technical">Technical</option>
+                            <option value="Design">Design</option>
+                            <option value="Safety">Safety</option>
+                        </select>
+                        <select id="doc-type" class="form-control">
+                            <option value="">All Types</option>
+                            <option value="Manual">Manual</option>
+                            <option value="Spec Sheet">Spec Sheet</option>
+                            <option value="CAD">CAD</option>
+                        </select>
+                        <button id="bulk-download" class="btn btn--secondary">Download Selected</button>
+                    </div>
+                    <div id="document-list" class="document-grid"></div>
+                </div>
+            </section>
+
+            <!-- IoT Dashboard Section -->
+            <section id="dashboard" class="section hidden">
+                <h2>IoT Asset Dashboard</h2>
+                <div class="dashboard">
+                    <div class="dashboard-summary">
+                        <div class="summary-cards">
+                            <div class="summary-card">
+                                <h3>Total Assets</h3>
+                                <span class="metric" id="total-assets">2</span>
+                            </div>
+                            <div class="summary-card">
+                                <h3>Running</h3>
+                                <span class="metric status--success" id="running-assets">1</span>
+                            </div>
+                            <div class="summary-card">
+                                <h3>Warnings</h3>
+                                <span class="metric status--warning" id="warning-assets">1</span>
+                            </div>
+                            <div class="summary-card">
+                                <h3>Avg Efficiency</h3>
+                                <span class="metric" id="avg-efficiency">84.5%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dashboard-content">
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="efficiency-chart"></canvas>
+                        </div>
+                        <div id="asset-list" class="asset-list"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Navigation Tabs -->
+    <nav class="main-nav">
+        <div class="container">
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-section="hero">Home</button>
+                <button class="nav-tab" data-section="configurator">Configurator</button>
+                <button class="nav-tab" data-section="comparison">Compare</button>
+                <button class="nav-tab" data-section="parts">Parts</button>
+                <button class="nav-tab" data-section="calculator">Calculator</button>
+                <button class="nav-tab" data-section="booking">Service</button>
+                <button class="nav-tab" data-section="documentation">Docs</button>
+                <button class="nav-tab" data-section="dashboard">Dashboard</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <button class="chat-toggle" id="chat-toggle">💬</button>
+        <div class="chat-container hidden" id="chat-container">
+            <div class="chat-header">
+                <h4>Support Chat</h4>
+                <button class="chat-close" id="chat-close">✕</button>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+                <div class="chat-message bot">
+                    Hello! How can I help you today?
+                </div>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" id="chat-input" class="chat-input" placeholder="Type your message...">
+                <button id="chat-send" class="chat-send">Send</button>
+            </div>
+            <div class="chat-quick-actions">
+                <button class="quick-action" data-action="product_inquiry">Product Inquiry</button>
+                <button class="quick-action" data-action="technical_support">Technical Support</button>
+                <button class="quick-action" data-action="service_booking">Service Booking</button>
+                <button class="quick-action" data-action="spare_parts">Spare Parts</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
